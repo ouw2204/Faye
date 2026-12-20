@@ -1,6 +1,7 @@
 local to = typeof
 local sf = string.find
 local sb = string.sub
+local sbyte = string.byte
 --local tc = table.clear
 local banned = {
     Value = true;
@@ -39,7 +40,7 @@ local function Recursive(Entity: {Instance: any, Thread: any, CleanThread: any},
         -- Fast path: string-keyed scalar property with no compiler and not an OnChanged signal.
         -- Covers the common `Size = ...`, `BackgroundColor3 = ...`, etc. case in one branch.
         if toi == stringstr and tov ~= tablestr and tov ~= functionstr and tov ~= Instancestr
-           and (Compilers[i] == nil or banned[i]) and sb(i, 1, 2) ~= "On" then
+           and (Compilers[i] == nil or banned[i]) and not (sbyte(i, 1) == 79 and sbyte(i, 2) == 110) then -- 79,110 = "On"
             Inst[i] = v
             continue
         end
@@ -60,7 +61,7 @@ local function Recursive(Entity: {Instance: any, Thread: any, CleanThread: any},
                     if InstanceThread[Addstr] ~= nil then
                         InstanceThread:Add(v)
                     else
-                        tins(Instance,v);
+                        tins(InstanceThread,v);
                     end
                 end
             else

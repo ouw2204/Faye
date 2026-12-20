@@ -308,6 +308,12 @@ end
 
 function mt:Remove(Item: any)
 	if self.Cache ~= nil then
+		local Cache = self.Cache
+		local last = #Cache
+		if Item ~= nil and Cache[last] == Item then
+			Cache[last] = nil
+			return
+		end
 		local Pos = tf(self.Cache,Item)
 		if Pos ~= nil then
 			tr(self.Cache,Pos)
@@ -315,7 +321,7 @@ function mt:Remove(Item: any)
 			if self.Cache.Priority ~= nil then
 				Pos = tf(self.Cache.Priority,Item)
 				if Pos ~= nil then
-					tr(self.Cache.Priority,Item)
+					tr(self.Cache.Priority,Pos)
 				end
 			end
 		end

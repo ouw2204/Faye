@@ -12,14 +12,29 @@ local mt = require(script.Parent.Misc.FayeInstance)
 ]=]
 local functiontxt,tabletxt,cleandelaytxt,parenttxt,numbertxt,instancetxt =
 	"function", "table", "CleanDelay", "Parent", "number","Instance"
-type CreateThread = { Add: (self: {}, Entity: any, IsPriority: boolean?) -> () }
+--Classes with defaults are cloned from a template that already has them applied: one engine
+--call instead of Instance.new plus a write per default property
+local Templates = {}
+local TemplateDefaults = {}
+local function newInstance(ClassName: string): Instance
+	local default = Defaults[ClassName]
+	if default == nil then
+		return Instance.new(ClassName)
+	end
+	local template = Templates[ClassName]
+	if template == nil or TemplateDefaults[ClassName] ~= default then
+		template = Instance.new(ClassName)
+		default(template)
+		Templates[ClassName] = template
+		TemplateDefaults[ClassName] = default
+	end
+	return template:Clone()
+end
+type CreateThread ={ Add: (self: {}, Entity: any, IsPriority: boolean?) -> () }
 -- CreatableClassName drives editor suggestions; the string half keeps arbitrary class names valid
 return function(ClassName: Types.CreatableClassName | string, Thread: CreateThread?) : (props: Types.Properties) -> Types.FayeInstance
 	return function(props: Types.Properties)
-		local Object = Instance.new(ClassName)
-		if Defaults[ClassName] ~= nil then
-			Defaults[ClassName](Object)
-		end
+		local Object = newInstance(ClassName)
 
 		local Simple = true
 		if props.Properties ~= nil then

@@ -137,6 +137,7 @@ export type CreatableClassName = "Accessory"
 	| "Accoutrement"
 	| "Actor"
 	| "AdGui"
+	| "AdPlacement"
 	| "AdPortal"
 	| "AdvancedDragger"
 	| "AirController"
@@ -144,11 +145,15 @@ export type CreatableClassName = "Accessory"
 	| "AlignPosition"
 	| "AngularVelocity"
 	| "Animation"
+	| "AnimationBinding"
 	| "AnimationConstraint"
 	| "AnimationController"
 	| "AnimationGraphDefinition"
 	| "AnimationNodeDefinition"
+	| "AnimationPlayer"
 	| "AnimationRigData"
+	| "AnimationValueNodeDefinition"
+	| "AnimationValueOutputDefinition"
 	| "Animator"
 	| "Annotation"
 	| "ArcHandles"
@@ -178,8 +183,11 @@ export type CreatableClassName = "Accessory"
 	| "AudioReverb"
 	| "AudioSearchParams"
 	| "AudioSpeechToText"
+	| "AudioStreamReader"
+	| "AudioStreamWriter"
 	| "AudioTextToSpeech"
 	| "AudioTremolo"
+	| "AudioWindSynthesizer"
 	| "AuroraScript"
 	| "AvatarAbilityRules"
 	| "AvatarAccessoryRules"
@@ -187,6 +195,7 @@ export type CreatableClassName = "Accessory"
 	| "AvatarBodyRules"
 	| "AvatarClothingRules"
 	| "AvatarCollisionRules"
+	| "AvatarEffectDescription"
 	| "AvatarRules"
 	| "Backpack"
 	| "BallSocketConstraint"
@@ -230,10 +239,12 @@ export type CreatableClassName = "Accessory"
 	| "Configuration"
 	| "ControllerManager"
 	| "ControllerPartSensor"
+	| "ControlState"
 	| "CornerWedgePart"
 	| "CurveAnimation"
 	| "CustomEvent"
 	| "CustomEventReceiver"
+	| "CustomFaceControls"
 	| "CustomLog"
 	| "CylinderHandleAdornment"
 	| "CylinderMesh"
@@ -259,6 +270,7 @@ export type CreatableClassName = "Accessory"
 	| "ExplorerFilter"
 	| "Explosion"
 	| "FaceControls"
+	| "FeatureMatchingTable"
 	| "FileMesh"
 	| "Fire"
 	| "Flag"
@@ -268,6 +280,8 @@ export type CreatableClassName = "Accessory"
 	| "FloorWire"
 	| "FluidForceSensor"
 	| "Folder"
+	| "FollowRotationBoneBehavior"
+	| "FollowTwistBoneBehavior"
 	| "ForceField"
 	| "Frame"
 	| "FunctionalTest"
@@ -321,6 +335,10 @@ export type CreatableClassName = "Accessory"
 	| "Motor"
 	| "Motor6D"
 	| "MotorFeature"
+	| "NavigationGenerator"
+	| "NavigationLink"
+	| "NavigationMeshConfiguration"
+	| "NavigationModifier"
 	| "NegateOperation"
 	| "NoCollisionConstraint"
 	| "Noise"
@@ -332,16 +350,19 @@ export type CreatableClassName = "Accessory"
 	| "ParabolaAdornment"
 	| "Part"
 	| "ParticleEmitter"
+	| "ParticleEmitter2D"
 	| "PartOperation"
 	| "PartOperationAsset"
 	| "Path2D"
 	| "Path3D"
 	| "PathfindingLink"
 	| "PathfindingModifier"
+	| "PhysicsActivitySensor"
 	| "PitchShiftSoundEffect"
 	| "Plane"
 	| "PlaneConstraint"
 	| "Player"
+	| "PlayerRole"
 	| "PluginAction"
 	| "PluginCapabilities"
 	| "PointLight"
@@ -404,6 +425,8 @@ export type CreatableClassName = "Accessory"
 	| "SpringConstraint"
 	| "StandalonePluginScripts"
 	| "StarterGear"
+	| "StateMachineDefinition"
+	| "StateMachineTransitionDefinition"
 	| "StringValue"
 	| "StudioAttachment"
 	| "StudioCallout"
@@ -428,6 +451,7 @@ export type CreatableClassName = "Accessory"
 	| "TextChannelWindow"
 	| "TextChatCommand"
 	| "TextChatMessageProperties"
+	| "TextDocument"
 	| "TextGenerator"
 	| "TextLabel"
 	| "Texture"
@@ -440,6 +464,7 @@ export type CreatableClassName = "Accessory"
 	| "TrussPart"
 	| "Tween"
 	| "UIAspectRatioConstraint"
+	| "UIBlur"
 	| "UICorner"
 	| "UIDragDetector"
 	| "UIFlexItem"
@@ -468,6 +493,7 @@ export type CreatableClassName = "Accessory"
 	| "VideoDisplay"
 	| "VideoFrame"
 	| "VideoPlayer"
+	| "ViewportCamera"
 	| "ViewportFrame"
 	| "VisualizationMode"
 	| "VisualizationModeCategory"
@@ -740,5 +766,259 @@ ResetOnSpawn: any;
 	FillTransparency: any,
 	OutlineColor: any,
 	OutlineTransparency: any,
+	-- Added from the Roblox API dump (version 0.751)
+	-- GuiBase2d
+	SelectionBehaviorDown: any, -- Enum.SelectionBehavior
+	SelectionBehaviorLeft: any, -- Enum.SelectionBehavior
+	SelectionBehaviorRight: any, -- Enum.SelectionBehavior
+	SelectionBehaviorUp: any, -- Enum.SelectionBehavior
+	SelectionGroup: any,
+	SelectionChanged: (Entity: Instance, ...any) -> ()?,
+	-- GuiObject
+	BorderMode: any, -- Enum.BorderMode
+	InputSink: any, -- Enum.InputSink
+	NextSelectionDown: any,
+	NextSelectionLeft: any,
+	NextSelectionRight: any,
+	NextSelectionUp: any,
+	SelectionImageObject: any,
+	SelectionOrder: any,
+	SizeConstraint: any, -- Enum.SizeConstraint
+	SelectionGained: (Entity: Instance, ...any) -> ()?,
+	SelectionLost: (Entity: Instance, ...any) -> ()?,
+	TouchLongPress: (Entity: Instance, ...any) -> ()?,
+	TouchPan: (Entity: Instance, ...any) -> ()?,
+	TouchPinch: (Entity: Instance, ...any) -> ()?,
+	TouchRotate: (Entity: Instance, ...any) -> ()?,
+	TouchSwipe: (Entity: Instance, ...any) -> ()?,
+	TouchTap: (Entity: Instance, ...any) -> ()?,
+	-- Frame
+	Style: any, -- Enum.FrameStyle on Frame, Enum.ButtonStyle on GuiButton
+	-- GuiButton
+	HoverHapticEffect: any,
+	Modal: any,
+	PressHapticEffect: any,
+	Selected: any,
+	SecondaryActivated: (Entity: Instance, ...any) -> ()?,
+	-- ImageButton
+	HoverImage: any,
+	HoverImageContent: any,
+	ImageContent: any, -- also ImageLabel
+	ImageRectOffset: any, -- also ImageLabel
+	ImageRectSize: any, -- also ImageLabel
+	PressedImage: any,
+	PressedImageContent: any,
+	ResampleMode: any, -- Enum.ResamplerMode; also ImageLabel, VideoDisplay
+	SliceScale: any, -- also ImageLabel
+	-- TextButton
+	LineHeight: any, -- also TextLabel, TextBox
+	MaxVisibleGraphemes: any, -- also TextLabel, TextBox
+	OpenTypeFeatures: any, -- also TextLabel, TextBox
+	TextDirection: any, -- Enum.TextDirection; also TextLabel, TextBox
+	TextTruncate: any, -- Enum.TextTruncate; also TextLabel, TextBox
+	-- InputActionLabel
+	InputAction: any,
+	-- ScrollingFrame
+	BottomImageContent: any,
+	ElasticBehavior: any, -- Enum.ElasticBehavior
+	HorizontalScrollBarInset: any, -- Enum.ScrollBarInset
+	MidImageContent: any,
+	ScrollingDirection: any, -- Enum.ScrollingDirection
+	ScrollingEnabled: any,
+	TopImageContent: any,
+	VerticalScrollBarInset: any, -- Enum.ScrollBarInset
+	VerticalScrollBarPosition: any, -- Enum.VerticalScrollBarPosition
+	-- TextBox
+	SelectionStart: any,
+	ShowNativeInput: any,
+	-- TextChannelWindow
+	ShowAvatars: any,
+	Target: any,
+	UseDefaultFont: any,
+	-- VideoDisplay
+	VideoColor3: any,
+	VideoRectOffset: any,
+	VideoRectSize: any,
+	VideoTransparency: any,
+	WiringChanged: (Entity: Instance, ...any) -> ()?,
+	-- VideoFrame
+	RollOffMaxDistance: any,
+	RollOffMinDistance: any,
+	VideoContent: any,
+	DidLoop: (Entity: Instance, ...any) -> ()?,
+	Loaded: (Entity: Instance, ...any) -> ()?,
+	Paused: (Entity: Instance, ...any) -> ()?,
+	SubtitlesChanged: (Entity: Instance, ...any) -> ()?,
+	-- LayerCollector
+	InputSinkEnabled: any, -- Enum.RolloutState
+	-- BillboardGui
+	Brightness: any, -- also SurfaceGui, ParticleEmitter2D
+	DistanceStep: any,
+	ExtentsOffsetWorldSpace: any,
+	LightInfluence: any, -- also SurfaceGui, ParticleEmitter2D
+	PlayerToHideFrom: any,
+	StudsOffsetWorldSpace: any,
+	-- ScreenGui
+	ClipToDeviceSafeArea: any,
+	SafeAreaCompatibility: any, -- Enum.SafeAreaCompatibility
+	ScreenInsets: any, -- Enum.ScreenInsets
+	-- SurfaceGuiBase
+	Face: any, -- Enum.NormalId
+	-- AdGui
+	AdShape: any, -- Enum.AdShape
+	EnableVideoAds: any,
+	FallbackImage: any,
+	FallbackImageContent: any,
+	-- SurfaceGui
+	PixelsPerStud: any,
+	SizingMode: any, -- Enum.SurfaceGuiSizingMode
+	ToolPunchThroughDistance: any,
+	ZOffset: any,
+	-- Path2D
+	Closed: any,
+	Color3: any,
+	ControlPointChanged: (Entity: Instance, ...any) -> ()?,
+	-- InputAction
+	DisplayName: any, -- also InputBinding
+	Type: any, -- Enum.InputActionType on InputAction, Enum.InputBindingType on InputBinding, Enum.GradientType on UIGradient
+	Pressed: (Entity: Instance, ...any) -> ()?,
+	Released: (Entity: Instance, ...any) -> ()?,
+	StateChanged: (Entity: Instance, ...any) -> ()?,
+	-- InputBinding
+	Backward: any, -- Enum.KeyCode
+	ClampMagnitudeToOne: any,
+	Deadzone: any,
+	DisplayImage: any,
+	Down: any, -- Enum.KeyCode
+	Forward: any, -- Enum.KeyCode
+	KeyCode: any, -- Enum.KeyCode
+	Left: any, -- Enum.KeyCode
+	PointerIndex: any,
+	PressedThreshold: any,
+	PrimaryModifier: any, -- Enum.KeyCode
+	ReleasedThreshold: any,
+	ResponseCurve: any,
+	Right: any, -- Enum.KeyCode
+	Scale: any, -- also UIGradient, UIScale
+	SecondaryModifier: any, -- Enum.KeyCode
+	UIButton: any,
+	UIModifier: any,
+	Up: any, -- Enum.KeyCode
+	Vector2Scale: any,
+	Vector3Scale: any,
+	-- InputContext
+	Priority: any, -- also StyleRule
+	Sink: any,
+	-- ParticleEmitter2D
+	Acceleration: any,
+	AlphaErosion: any,
+	BaseWarpStrength: any,
+	Blend: any,
+	DetailContent: any,
+	DetailEnabled: any,
+	DetailRotation: any,
+	DetailRotSpeed: any,
+	DetailScrollSpeedX: any,
+	DetailScrollSpeedY: any,
+	DetailSize: any,
+	DetailSquash: any,
+	DetailWarpStrength: any,
+	Drag: any,
+	EmissionAngle: any,
+	EmissionMode: any, -- Enum.ParticleEmitter2DEmissionMode
+	EmissionOffset: any,
+	EmissionSpread: any,
+	FlipbookBlendFrames: any,
+	FlipbookFramerate: any,
+	FlipbookLayout: any, -- Enum.ParticleFlipbookLayout
+	FlipbookMode: any, -- Enum.ParticleFlipbookMode
+	FlipbookSizeX: any,
+	FlipbookSizeY: any,
+	FlipbookStartRandom: any,
+	Lifetime: any,
+	LockedToParent: any,
+	Rate: any,
+	RotSpeed: any,
+	Speed: any,
+	SpreadAngle: any,
+	Squash: any,
+	TextureContent: any,
+	TimeScale: any,
+	WarpContent: any,
+	WarpEnabled: any,
+	WarpRotation: any,
+	WarpRotSpeed: any,
+	WarpScrollSpeedX: any,
+	WarpScrollSpeedY: any,
+	WarpSize: any,
+	WarpSquash: any,
+	-- StyleBase
+	StyleRulesChanged: (Entity: Instance, ...any) -> ()?,
+	-- StyleRule
+	Selector: any,
+	-- UIBlur
+	Strength: any, -- Enum.UIBlurStrength
+	-- UISizeConstraint
+	MaxSize: any,
+	MinSize: any,
+	-- UITextSizeConstraint
+	MaxTextSize: any,
+	MinTextSize: any,
+	-- UIDragDetector
+	ActivatedCursorIcon: any,
+	ActivatedCursorIconContent: any,
+	BoundingBehavior: any, -- Enum.UIDragDetectorBoundingBehavior
+	BoundingUI: any,
+	CursorIcon: any,
+	CursorIconContent: any,
+	DragAxis: any,
+	DragRelativity: any, -- Enum.UIDragDetectorDragRelativity
+	DragRotation: any,
+	DragSpace: any, -- Enum.UIDragDetectorDragSpace
+	DragStyle: any, -- Enum.UIDragDetectorDragStyle
+	DragUDim2: any,
+	MaxDragAngle: any,
+	MaxDragTranslation: any,
+	MinDragAngle: any,
+	MinDragTranslation: any,
+	ReferenceUIInstance: any,
+	ResponseStyle: any, -- Enum.UIDragDetectorResponseStyle
+	SelectionModeDragSpeed: any,
+	SelectionModeRotateSpeed: any,
+	UIDragSpeedAxisMapping: any, -- Enum.UIDragSpeedAxisMapping
+	DragContinue: (Entity: Instance, ...any) -> ()?,
+	DragEnd: (Entity: Instance, ...any) -> ()?,
+	DragStart: (Entity: Instance, ...any) -> ()?,
+	-- UIFlexItem
+	ItemLineAlignment: any, -- Enum.ItemLineAlignment; also UIListLayout
+	-- UIGradient
+	TileMode: any, -- Enum.GradientTileMode
+	-- UIGridLayout
+	FillDirectionMaxCells: any,
+	StartCorner: any, -- Enum.StartCorner
+	-- UIPageLayout
+	Animated: any,
+	Circular: any,
+	EasingDirection: any, -- Enum.EasingDirection
+	EasingStyle: any, -- Enum.EasingStyle
+	GamepadInputEnabled: any,
+	ScrollWheelInputEnabled: any,
+	TouchInputEnabled: any,
+	TweenTime: any,
+	PageEnter: (Entity: Instance, ...any) -> ()?,
+	PageLeave: (Entity: Instance, ...any) -> ()?,
+	-- UITableLayout
+	FillEmptySpaceColumns: any,
+	FillEmptySpaceRows: any,
+	MajorAxis: any, -- Enum.TableMajorAxis
+	-- UIPadding
+	PaddingBottom: any,
+	PaddingLeft: any,
+	PaddingRight: any,
+	PaddingTop: any,
+	-- UIShadow
+	Inset: any,
+	Mode: any, -- Enum.ApplyShadowMode
+	ShowBehindParent: any,
 }
 return nil;

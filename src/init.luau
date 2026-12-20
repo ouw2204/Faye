@@ -212,11 +212,23 @@ end
 ]=]
 function mt:Remove(Entity: any)
     if Entity == nil then return end;
+    --the newest item is checked first, so removing in reverse order of adding skips the search
+    local last = #self
+    if self[last] == Entity then
+        self[last] = nil
+        return true;
+    end
     local find = tf(self,Entity)
     if find ~= nil then
         tr(self,find)
         return true;
     elseif self.Priority ~= nil then
+        local Priority = self.Priority
+        last = #Priority
+        if Priority[last] == Entity then
+            Priority[last] = nil
+            return
+        end
         find = tf(self.Priority,Entity)
         if find ~= nil then
             tr(self.Priority,find)

@@ -8,6 +8,9 @@ return function (Entity: Types.FayeInstance, Index: any, Value: Types.Value)
 
     local connectionslength = 0;
     local connections = {};
+    --a property's type is fixed unless it holds an Instance reference (Instance/nil), so it
+    --is read from the engine once instead of on every update
+    local cachedType;
 
     local mainFunc; mainFunc = function(Gotten: any,Position: number?)
         local GottenType = Utility.tof(Gotten)
@@ -32,7 +35,13 @@ return function (Entity: Types.FayeInstance, Index: any, Value: Types.Value)
                 if gottenIsTable then
                     Gotten = Gotten.Instance or Gotten
                 end
-                local tofIndex = Utility.tof(Instance[Index])
+                local tofIndex = cachedType
+                if tofIndex == nil then
+                    tofIndex = Utility.tof(Instance[Index])
+                    if tofIndex ~= niltxt and tofIndex ~= instancetxt then
+                        cachedType = tofIndex
+                    end
+                end
                 local tofNew = Utility.tof(Gotten)
                 if tofIndex == tofNew or (tofIndex == niltxt and tofNew ~= nil) or ((tofIndex == numbertxt or tofIndex == stringtxt) and (tofNew == numbertxt or tofNew == stringtxt)) then
                     Instance[Index] = Gotten

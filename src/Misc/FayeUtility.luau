@@ -12,6 +12,11 @@ function m.RemoveFromThread(Thread: Types.Thread, Item: any)
     if Thread[RemoveTxt] then
         Thread:Remove(Item)
     else
+        local last = #Thread
+        if Thread[last] == Item then
+            Thread[last] = nil
+            return
+        end
         local f = m.tf(Thread,Item)
         if f ~= nil then
             m.tr(Thread,f)
@@ -47,18 +52,19 @@ function m.RemoveFromEntity(Instance: Types.Thread, Item: any): boolean
 end
 function m.Connect(Signal: RBXScriptSignal,Function: (...any) -> (),Thread: Types.Thread?)
     if Signal == nil or Function == nil then return end;
-    local Connect = Signal:Connect(Function)
-    if Thread ~= nil then
-        if Thread[ConnectTxt] then
-            Thread:Connect(Signal,Function)
-        elseif Thread[AddTxt] then
-            Thread:Add(Connect)
-        else
-            m.tins(Thread,Connect)
-        end
-    else
-        Connect:Connect(Function)
+    --connect exactly once; a thread with :Connect makes and tracks the connection itself
+    if Thread ~= nil and Thread[ConnectTxt] then
+        return Thread:Connect(Signal,Function)
     end
+    local Connection = Signal:Connect(Function)
+    if Thread ~= nil then
+        if Thread[AddTxt] then
+            Thread:Add(Connection)
+        else
+            m.tins(Thread,Connection)
+        end
+    end
+    return Connection
 end
 function m.CallDestroy(Item: any)
     if Item == nil then return end;
@@ -70,6 +76,11 @@ function m.CallDestroy(Item: any)
 end
 function m.TableRemove(Table: {[any]: any}, Item: any)
     if Table == nil or Item == nil then return end;
+    local last = #Table
+    if Table[last] == Item then
+        Table[last] = nil
+        return
+    end
     local f = m.tf(Table,Item)
     if f ~= nil then
         m.tr(Table,f)
