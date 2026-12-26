@@ -16,3 +16,5 @@ Faye = "ouw2204/faye@2.5.6"
 ```
 ### Github
 The [releases](https://github.com/ProphetOuw/Faye/releases) page.
+## License
+Faye is available under the [MIT License](LICENSE).
