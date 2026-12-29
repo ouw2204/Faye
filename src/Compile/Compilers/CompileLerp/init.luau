@@ -75,6 +75,10 @@ return function (Entity: Types.FayeInstance, Index: any, Value: Types.Lerp)
                         Value.From = nil
                         Value.AppliedFrom = true;
                         LerpPlayer.Add(id,Entity.Instance,Index,Goal,Value.Factor,IsValue,Delete,Value.Workers)
+                    elseif not IsValue and Value.From ~= nil then
+                        -- fixed goal: start from From (kept so workers start there too)
+                        Entity.Instance[Index] = Value.From
+                        LerpPlayer.Add(id,Entity.Instance,Index,Goal,Value.Factor,IsValue,Delete,Value.Workers)
                     else
                         LerpPlayer.Add(id,Entity.Instance,Index,Goal,Value.Factor,IsValue,Delete,Value.Workers)
                     end

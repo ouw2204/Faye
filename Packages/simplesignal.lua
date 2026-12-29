@@ -1,1 +1,1 @@
-return require(script.Parent._Index["mountaindouw_simplesignal@1.2.3"]["simplesignal"])
+return require(script.Parent._Index["ouw2204_simplesignal@1.2.4"]["simplesignal"])

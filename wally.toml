@@ -1,9 +1,9 @@
 [package]
 name = "ouw2204/faye"
-version = "2.5.6"
+version = "2.5.7"
 registry = "https://github.com/UpliftGames/wally-index"
 realm = "shared"
 license = "MIT"
 
 [dependencies]
-simplesignal = "mountaindouw/simplesignal@1.2.3"
+simplesignal = "ouw2204/simplesignal@1.2.4"

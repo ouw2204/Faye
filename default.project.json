@@ -16,6 +16,12 @@
       "Test": {
         "$path": "Tests"
       }
+    },
+
+    "StarterGui": {
+      "FayeChecks": {
+        "$path": "StudioChecks/FayeChecks.client.luau"
+      }
     }
   }
 } 

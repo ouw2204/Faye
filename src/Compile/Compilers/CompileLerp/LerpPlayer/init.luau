@@ -11,6 +11,41 @@ local function lerpValue(from, to, alpha)
     return from:Lerp(to, alpha)
 end
 
+-- Each target (the animation's own entity and every worker) keeps the value it
+-- started from and how much of the distance is left. The property is always
+-- computed from that start, never from what was read back, because Roblox
+-- rounds some properties (UDim2 offsets are whole pixels) and small steps
+-- would otherwise round away and leave the lerp short of its goal.
+local finishedAt = 0.0001
+local function step(state, To, decay)
+    local entity, property = state.Entity, state.Property
+    local current = entity[property]
+    if state.Start == nil or state.Goal ~= To or current ~= state.Applied then
+        -- first frame, a new goal, or something else moved the property
+        if current == To then
+            state.Start = nil
+            return true
+        end
+        state.Start = current
+        state.Goal = To
+        state.Remaining = 1
+    end
+    if decay >= 1 then
+        state.Start = nil
+        return true
+    end
+    local remaining = state.Remaining * decay
+    if remaining <= finishedAt then
+        entity[property] = To
+        state.Start = nil
+        return true
+    end
+    state.Remaining = remaining
+    entity[property] = lerpValue(state.Start, To, 1 - remaining)
+    state.Applied = entity[property]
+    return false
+end
+
 local m = {
     Holder = {
         Indexes = {};
@@ -29,22 +64,16 @@ function updateFunction(dt: number)
         end
         Anim.Last = false;
         if Anim.Entity ~= nil and Anim.Entity.Parent ~= nil  then
-            local factor = 1 - (1 - Anim.Factor) ^ (dt * 60)
-            local before = Anim.Entity[Anim.Property]
-            Anim.Entity[Anim.Property] = lerpValue(before,Anim.To,factor);
-            local allDone = Anim.Entity[Anim.Property] == before
+            local decay = (1 - Anim.Factor) ^ (dt * 60)
+            local allDone = step(Anim,Anim.To,decay)
             if Anim.Workers then
                 for i = Anim.Workers.Count, 1, -1 do
                     local worker = Anim.Workers[i]
                     if worker.Entity == nil or worker.Entity.Parent == nil then
                         table.remove(Anim.Workers, i)
                         Anim.Workers.Count -= 1
-                    else
-                        local wBefore = worker.Entity[worker.Property]
-                        worker.Entity[worker.Property] = lerpValue(wBefore,Anim.To,factor);
-                        if worker.Entity[worker.Property] ~= wBefore then
-                            allDone = false
-                        end
+                    elseif not step(worker,Anim.To,decay) then
+                        allDone = false
                     end
                 end
             end

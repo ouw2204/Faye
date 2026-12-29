@@ -3,11 +3,11 @@
 registry = "test"
 
 [[package]]
-name = "mountaindouw/simplesignal"
-version = "1.2.3"
-dependencies = []
+name = "ouw2204/faye"
+version = "2.5.6"
+dependencies = [["simplesignal", "ouw2204/simplesignal@1.2.4"]]
 
 [[package]]
-name = "ouw2204/faye"
-version = "2.4.4"
-dependencies = [["simplesignal", "mountaindouw/simplesignal@1.2.3"]]
+name = "ouw2204/simplesignal"
+version = "1.2.4"
+dependencies = []
